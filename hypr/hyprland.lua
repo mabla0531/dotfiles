@@ -1,31 +1,32 @@
 -- Monitors
 
 hl.monitor({
-  output   = "HDMI-A-1",
-  mode     = "2560x1440@144",
-  position = "0x0",
-  scale    = 1.25,
+  output    = "HDMI-A-1",
+  mode      = "1920x1080@100",
+  position  = "0x0",
+  transform = 1,
+  scale     = 1.00,
 })
 
 hl.monitor({
   output   = "DP-1",
-  mode     = "2560x1440@100",
-  position = "2048x96",
+  mode     = "2560x1440@144",
+  position = "1080x180",
   scale    = 1.25,
 })
 
 -- workspaces
 
-for i = 1, 9, 1 do
+for i = 1, 4, 1 do
   hl.workspace_rule({
     workspace = tostring(i),
-    monitor = "HDMI-A-1"
+    monitor = "DP-1"
   })
 end
 
 hl.workspace_rule({
-  workspace = "10",
-  monitor = "DP-1"
+  workspace = "5",
+  monitor = "HDMI-A-1"
 })
 
 
@@ -38,6 +39,8 @@ local terminal = "ghostty"
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("noctalia")
+  hl.exec_cmd("easyeffects")
+  hl.exec_cmd("hyprctl setcursor \"Capitaine Cursors (Gruvbox)\" 29") -- I hate it as much as you
 end)
 
 hl.config({
@@ -46,8 +49,8 @@ hl.config({
     gaps_out         = 8,
     border_size      = 1,
     col              = {
-      active_border   = "rgba(7aa2f7FF)",
-      inactive_border = "rgba(1a1b26FF)",
+      active_border   = "rgba(ffd866FF)",
+      inactive_border = "rgba(2d2a2eFF)",
     },
     resize_on_border = false,
     allow_tearing    = false,
@@ -139,10 +142,6 @@ hl.config({
     follow_mouse = 1,
 
     sensitivity  = -0.5, -- -1.0 - 1.0, 0 means no modification.
-
-    touchpad     = {
-      natural_scroll = false,
-    },
   },
 })
 
