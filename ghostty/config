@@ -1,6 +1,11 @@
-theme = TokyoNight Night
+theme = Gruvbox Material Light
+
 font-family = IosevkaTerm NFP
-font-size = 14
+font-style-bold = false
+font-style-italic = false
+font-style-bold-italic = false
+
+font-size = 16
 
 confirm-close-surface = false
 
