@@ -1,18 +1,18 @@
 -- Monitors
 
 hl.monitor({
-  output    = "HDMI-A-1",
+  output   = "HDMI-A-1",
+  mode     = "2560x1440@144",
+  position = "1080x180",
+  scale    = 1.25,
+})
+
+hl.monitor({
+  output    = "HDMI-A-2",
   mode      = "1920x1080@100",
   position  = "0x0",
   transform = 1,
   scale     = 1.00,
-})
-
-hl.monitor({
-  output   = "DP-1",
-  mode     = "2560x1440@144",
-  position = "1080x180",
-  scale    = 1.25,
 })
 
 -- workspaces
@@ -20,13 +20,13 @@ hl.monitor({
 for i = 1, 4, 1 do
   hl.workspace_rule({
     workspace = tostring(i),
-    monitor = "DP-1"
+    monitor = "HDMI-A-1"
   })
 end
 
 hl.workspace_rule({
   workspace = "5",
-  monitor = "HDMI-A-1"
+  monitor = "HDMI-A-2"
 })
 
 
@@ -40,17 +40,16 @@ local terminal = "ghostty"
 hl.on("hyprland.start", function()
   hl.exec_cmd("noctalia")
   hl.exec_cmd("easyeffects")
-  hl.exec_cmd("hyprctl setcursor \"Capitaine Cursors (Gruvbox)\" 29") -- I hate it as much as you
 end)
 
 hl.config({
   general = {
-    gaps_in          = 4,
-    gaps_out         = 8,
+    gaps_in          = 0,
+    gaps_out         = 0,
     border_size      = 1,
     col              = {
-      active_border   = "rgba(ffd866FF)",
-      inactive_border = "rgba(2d2a2eFF)",
+      active_border   = "rgba(FFFFFFFF)",
+      inactive_border = "rgba(00000000)",
     },
     resize_on_border = false,
     allow_tearing    = false,
@@ -58,7 +57,7 @@ hl.config({
   },
 
   decoration = {
-    rounding         = 12,
+    rounding         = 0,
     active_opacity   = 1.0,
     inactive_opacity = 1.0,
     blur             = {
@@ -67,7 +66,7 @@ hl.config({
   },
 
   animations = {
-    enabled = true,
+    enabled = false,
   },
 
   xwayland = {
@@ -141,11 +140,11 @@ hl.config({
 
     follow_mouse = 1,
 
-    sensitivity  = -0.5, -- -1.0 - 1.0, 0 means no modification.
+    sensitivity  = 0.25, -- -1.0 - 1.0, 0 means no modification.
   },
 })
 
-local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -210,3 +209,9 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+
+-- make game work
+hl.window_rule({ 
+  match = { content = "game", fullscreen = true }, 
+  confine_pointer = true 
+})
