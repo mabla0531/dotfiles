@@ -215,3 +215,8 @@ hl.window_rule({
   match = { content = "game", fullscreen = true }, 
   confine_pointer = true 
 })
+
+hl.window_rule({
+  match = { class = "steam_app_1151340", fullscreen = true },
+  confine_pointer = true
+})
