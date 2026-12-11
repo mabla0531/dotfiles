@@ -9,4 +9,4 @@ font-size = 14
 confirm-close-surface = false
 
 keybind = ctrl+backspace=text:\x1b\x7f
-theme = noctalia
+theme = Gruber Darker
