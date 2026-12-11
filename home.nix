@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, helium, ... }: {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   home.stateVersion = "26.11";
@@ -13,9 +13,18 @@
     rustup
     ripgrep
     tree-sitter
+    bat
+    yazi
+    helium.packages.${pkgs.stdenv.hostPlatform.system}.default
+    opencode
+    equibop
+    btop
+    fastfetch
   ];
 
   xdg.configFile."hypr/hyprland.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/hypr/hyprland.lua";
+  xdg.configFile."ghostty/config".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/ghostty/config";
+  xdg.configFile."noctalia".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/noctalia";
 
   programs.git = {
     enable = true;
@@ -44,6 +53,7 @@
 
     shellAliases = {
       ls = "eza";
+      cat = "bat";
     };
   };
 
@@ -53,17 +63,6 @@
     git = true;
     icons = "always";
     extraOptions = [ "-lah" "--no-permissions" ];
-  };
-
-  programs.ghostty = {
-    enable = true;
-    enableZshIntegration = true;
-    settings = {
-      font-family = "Iosevka NFM Light";
-      font-size = 15;
-      theme = "Gruber Darker";
-      confirm-close-surface = false;
-    };
   };
 
   programs.home-manager.enable = true;

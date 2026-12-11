@@ -47,10 +47,6 @@ hl.config({
     gaps_in          = 0,
     gaps_out         = 0,
     border_size      = 1,
-    col              = {
-      active_border   = "rgba(FFFFFFFF)",
-      inactive_border = "rgba(00000000)",
-    },
     resize_on_border = false,
     allow_tearing    = false,
     layout           = "dwindle",
@@ -58,10 +54,12 @@ hl.config({
 
   decoration = {
     rounding         = 0,
-    active_opacity   = 1.0,
-    inactive_opacity = 1.0,
+    active_opacity   = 0.9,
+    inactive_opacity = 0.8,
     blur             = {
-      enabled = false,
+      enabled = true,
+      size = 1,
+      passes = 4
     },
   },
 
@@ -220,3 +218,6 @@ hl.window_rule({
   match = { class = "steam_app_1151340", fullscreen = true },
   confine_pointer = true
 })
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()
