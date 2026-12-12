@@ -32,6 +32,7 @@ hl.workspace_rule({
 
 hl.env("GDK_SCALE", 1.25)
 hl.env("XCURSOR_SIZE", 24)
+hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("HYPRCURSOR_SIZE", 24)
 
 -- program defs
