@@ -128,7 +128,7 @@ in
     settings.Theme = {
       CursorTheme = "Adwaita";
       CursorSize = 24;
-    }
+    };
   };
 
   # Enable the OpenSSH daemon.
