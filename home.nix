@@ -20,6 +20,7 @@
     equibop
     btop
     fastfetch
+    steam
   ];
 
   xdg.configFile."hypr/hyprland.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/hypr/hyprland.lua";

@@ -4,9 +4,14 @@ font-style-bold = false
 font-style-italic = false
 font-style-bold-italic = false
 
+# GTK strikes again
+background-blur = true
+
+window-padding-x = 8
+window-padding-y = 8
+
 font-size = 14
 
 confirm-close-surface = false
 
 keybind = ctrl+backspace=text:\x1b\x7f
-theme = noctalia

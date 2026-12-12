@@ -39,13 +39,12 @@ local terminal = "ghostty"
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("noctalia")
-  hl.exec_cmd("easyeffects")
 end)
 
 hl.config({
   general = {
-    gaps_in          = 0,
-    gaps_out         = 0,
+    gaps_in          = 4,
+    gaps_out         = 8,
     border_size      = 1,
     resize_on_border = false,
     allow_tearing    = false,
@@ -53,12 +52,12 @@ hl.config({
   },
 
   decoration = {
-    rounding         = 0,
+    rounding         = 8,
     active_opacity   = 0.9,
-    inactive_opacity = 0.8,
+    inactive_opacity = 0.75,
     blur             = {
       enabled = true,
-      size = 1,
+      size = 2,
       passes = 4
     },
   },
@@ -219,5 +218,3 @@ hl.window_rule({
   confine_pointer = true
 })
 
--- For Noctalia Color templates
-require("noctalia").apply_theme()
