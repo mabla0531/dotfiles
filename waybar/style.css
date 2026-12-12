@@ -1,0 +1,60 @@
+/* Kanagawa (wave) */
+@define-color bg        #16161D; /* sumiInk0 */
+@define-color surface   #2A2A37; /* sumiInk4 */
+@define-color overlay   #363646; /* sumiInk5 */
+@define-color fg        #DCD7BA; /* fujiWhite */
+@define-color muted     #727169; /* fujiGray */
+@define-color yellow    #E6C384; /* carpYellow */
+@define-color green     #98BB6C; /* springGreen */
+@define-color red       #E46876; /* waveRed */
+@define-color blue      #7E9CD8; /* crystalBlue */
+
+* {
+  font-family: "Iosekva NFM";
+  font-size: 16px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: @bg;
+  color: @fg;
+}
+
+#custom-launcher, #custom-windows, #custom-media, #idle_inhibitor,
+#custom-notifications, #custom-clipboard, #network, #pavucontrol,
+#tray, #custom-power, #clock {
+  padding: 0 6px;
+  color: @fg;
+}
+
+#custom-launcher { margin-left: 8px; }
+#custom-power    { margin-right: 8px; }
+#custom-media    { color: @muted; }
+#idle_inhibitor  { color: @muted; }
+#idle_inhibitor.activated { color: @yellow; }
+#custom-notifications.dnd { color: @red; }
+#network.disconnected { color: @red; }
+#wireplumber.muted    { color: @muted; }
+
+#workspaces { margin: 0 4px; }
+#workspaces button {
+  padding: 0 9px;
+  margin: 4px 2px;
+  border-radius: 10px;
+  background: @surface;
+  color: @fg;
+  font-weight: bold;
+}
+#workspaces button:hover  { background: @overlay; }
+#workspaces button.active { background: @yellow; color: @bg; }
+#workspaces button.urgent { background: @red;    color: @bg; }
+#workspaces button.empty  { color: @muted; }
+
+tooltip {
+  background: @bg;
+  border: 1px solid @overlay;
+  border-radius: 6px;
+}
+tooltip label { color: @fg; }

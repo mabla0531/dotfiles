@@ -1,15 +1,30 @@
-{ config, pkgs, helium, ... }: {
+{ config, pkgs, helium, walker, elephant, ... }: {
+  imports = [inputs.walker.homeManagerModules.default];
+
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   home.stateVersion = "26.11";
 
   home.sessionPath = [ "$HOME/.local/bin" "$HOME/.cargo/bin" ];
 
+  home.pointerCursor = {
+    package = pkgs.adwaita-icon-theme;
+    name = "Adwaita";
+    size = 24;
+    gtk.enable = true;
+    x11.enable = true;
+  }
+
   home.packages = with pkgs; [
     ghostty
     hyprland
-    noctalia
-    noctalia-greeter
+    hyprpaper
+    hyprlock
+    hyprshot
+    waybar
+    mako
+    pavucontrol
+    networkmanagerapplet
     rustup
     ripgrep
     tree-sitter
@@ -23,9 +38,9 @@
     steam
   ];
 
-  xdg.configFile."hypr/hyprland.lua".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/hypr/hyprland.lua";
-  xdg.configFile."ghostty/config".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/ghostty/config";
-  xdg.configFile."noctalia".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/noctalia";
+  xdg.configFile."hypr".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/hypr";
+  xdg.configFile."ghostty".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/ghostty";
+  xdg.configFile."waybar".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/waybar";
 
   programs.git = {
     enable = true;
@@ -64,6 +79,11 @@
     git = true;
     icons = "always";
     extraOptions = [ "-lah" "--no-permissions" ];
+  };
+
+  programs.walker = {
+    enable = true;
+    runAsService = true;
   };
 
   programs.home-manager.enable = true;

@@ -2,7 +2,22 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }: let
+  sddm-astronaut = (pkgs.sddm-astronaut.override {
+    embeddedTheme = "purple_leaves";
+    themeConfig = {
+      HeaderTextColor = "#d5c4a1";
+      Background = "Backgrounds/alley-w-bike.jpg";
+    };
+  }).overrideAttrs (old: {
+    installPhase = old.installPhase + ''
+      chmod u+w $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/
+      cp ${./wallpapers/alley-w-bike.jpg} \
+        $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/alley-w-bike.jpg
+    '';
+  });
+in
+{
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
@@ -76,6 +91,8 @@
     neovim
     clang
     clang-tools
+    sddm-astronaut
+    adwaita-icon-theme
   ];
 
   programs.zsh.enable = true;
@@ -98,7 +115,21 @@
   #   enableSSHSupport = true;
   # };
 
-  # List services that you want to enable:
+  services.displayManager.sddm = {
+    enable = true;
+    wayland = {
+      enable = true;
+    };
+    package = pkgs.kdePackages.sddm;
+    extraPackages = with pkgs; [
+      kdePackages.qtmultimedia # Required for video backgrounds/audio
+    ];
+    theme = "sddm-astronaut-theme";
+    settings.Theme = {
+      CursorTheme = "Adwaita";
+      CursorSize = 24;
+    }
+  };
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
