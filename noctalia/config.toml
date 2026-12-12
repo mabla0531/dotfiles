@@ -66,23 +66,8 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@HDMI-A-2
         show_unlock_hint = true
         show_weather = true
 
-[theme]
-builtin = "Kanagawa"
-mode = "dark"
-source = "builtin"
-wallpaper_scheme = "m3-content"
-
-[wallpaper]
-directory = "/home/matthew/.config/nixos/wallpapers"
-
-    [wallpaper.default]
-    path = "/home/matthew/.config/nixos/wallpapers/alley-w-bike.jpg"
-
-    [wallpaper.last]
-    path = "/home/matthew/.config/nixos/wallpapers/alley-w-bike.jpg"
-
-    [wallpaper.monitors.HDMI-A-1]
-    path = "/home/matthew/.config/nixos/wallpapers/alley-w-bike.jpg"
-
-    [wallpaper.monitors.HDMI-A-2]
-    path = "/home/matthew/.config/nixos/wallpapers/alley-w-bike.jpg"
+[shell.launcher]
+categories = false
+compact = true
+fetch_exchange_rates = false
+layout = "simple"
