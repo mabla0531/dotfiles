@@ -148,23 +148,8 @@ in
 
   services.displayManager.sddm = {
     enable = true;
-    wayland = {
-      enable = true;
-      compositorCommand = let
-        westonIni = (pkgs.formats.ini {}).generate "weston.ini" {
-          output = {
-            name = "HDMI-A-2";
-            mode = "off";
-          };
-          shell = {
-            cursor-theme = "Adwaita";
-            cursor-size = 24;
-          };
-          keyboard.keymap_layout = "us";
-          libinput.enable-tap = true;
-        };
-      in "${pkgs.weston}/bin/weston --shell=kiosk -c ${westonIni}";
-    };
+    wayland.enable = true;
+
     package = pkgs.kdePackages.sddm;
     extraPackages = with pkgs; [
       kdePackages.qtmultimedia # Required for video backgrounds/audio
@@ -175,7 +160,6 @@ in
         CursorTheme = "Adwaita";
         CursorSize = 24;
       };
-      General.GreeterEnvironment = "QT_WAYLAND_SHELL_INTEGRATION=layer-shell,XCURSOR_THEME=Adwaita,XCURSOR_SIZE=24,XCURSOR_PATH=/run/current-system/sw/share/icons";
     };
   };
 
