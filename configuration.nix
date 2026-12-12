@@ -132,7 +132,10 @@ in
   programs.hyprland.enable = true;
 
   # for hyprland
-  hardware.graphics.enable = true;
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
   security.polkit.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -146,19 +149,33 @@ in
   services.displayManager.sddm = {
     enable = true;
     wayland = {
-      enable = false;
+      enable = true;
+      compositorCommand = let
+        westonIni = (pkgs.formats.ini {}).generate "weston.ini" {
+          output = {
+            name = "HDMI-A-2";
+            mode = "off";
+          };
+          shell = {
+            cursor-theme = "Adwaita";
+            cursor-size = 24;
+          };
+          keyboard.keymap_layout = "us";
+          libinput.enable-tap = true;
+        };
+      in "${pkgs.weston}/bin/weston --shell=kiosk -c ${westonIni}";
     };
-    setupScript = ''
-      ${pkgs.xrandr}/bin/xrandr --output HDMI-A-2 --off
-    '';
     package = pkgs.kdePackages.sddm;
     extraPackages = with pkgs; [
       kdePackages.qtmultimedia # Required for video backgrounds/audio
     ];
     theme = "sddm-astronaut-theme";
-    settings.Theme = {
-      CursorTheme = "Adwaita";
-      CursorSize = 24;
+    settings = {
+      Theme = {
+        CursorTheme = "Adwaita";
+        CursorSize = 24;
+      };
+      General.GreeterEnvironment = "QT_WAYLAND_SHELL_INTEGRATION=layer-shell,XCURSOR_THEME=Adwaita,XCURSOR_SIZE=24,XCURSOR_PATH=/run/current-system/sw/share/icons";
     };
   };
 

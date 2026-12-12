@@ -50,6 +50,9 @@ in {
     btop
     fastfetch
     steam
+    nmap
+    _7zz
+    lutris
   ];
 
   xdg.configFile."hypr".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/hypr";

@@ -39,6 +39,7 @@ hl.env("HYPRCURSOR_SIZE", 24)
 local terminal = "ghostty"
 
 hl.on("hyprland.start", function()
+  hl.exec_cmd("hyprpaper")
   hl.exec_cmd("elephant")
   hl.exec_cmd("walker --gapplication-service")
   hl.exec_cmd("waybar")
@@ -52,6 +53,9 @@ hl.config({
     resize_on_border = false,
     allow_tearing    = false,
     layout           = "dwindle",
+    col = {
+      active_border = "#E6C384FF",
+    }
   },
 
   decoration = {
@@ -153,6 +157,7 @@ hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + Return", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("walker --width 320 --height 240"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd("/home/matthew/.config/nixos/walker/powermenu.sh"))
 
 -- Move focus
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
