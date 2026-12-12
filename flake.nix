@@ -17,7 +17,7 @@
     walker = {
       url = "github:abenz1267/walker";
       inputs.elephant.follows = "elephant";
-    }
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, helium, ... }: {
