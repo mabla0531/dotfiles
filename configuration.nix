@@ -29,9 +29,34 @@ in
     earlySetup = true;
   };
 
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  # Use the limine EFI boot loader.
+  boot.loader = {
+    limine = {
+      enable = true;
+      maxGenerations = 5;
+      style = {
+        wallpapers = [];
+        interface.branding = "NixOS";
+
+        graphicalTerminal = {
+          palette       = "16161d;c34043;76946a;c0a36e;7e9cd8;957fb8;6a9589;c8c093";
+          brightPalette = "727169;e82424;98bb6c;e6c384;7fb4ca;938aa9;7aa89f;dcd7ba";
+
+          background       = "001f1f28";
+          foreground       = "dcd7ba";
+          brightBackground = "002a2a37";
+          brightForeground = "dcd7ba";
+
+          margin = 32;
+          marginGradient = 0;
+          font.scale = "2x2";
+        };
+      };
+    };
+
+    efi.canTouchEfiVariables = true;
+    efi.efiSysMountPoint = "/boot";
+  };
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -123,6 +148,9 @@ in
     wayland = {
       enable = false;
     };
+    setupScript = ''
+      ${pkgs.xrandr}/bin/xrandr --output HDMI-A-2 --off
+    '';
     package = pkgs.kdePackages.sddm;
     extraPackages = with pkgs; [
       kdePackages.qtmultimedia # Required for video backgrounds/audio
