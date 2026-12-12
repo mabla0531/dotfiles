@@ -39,7 +39,9 @@ hl.env("HYPRCURSOR_SIZE", 24)
 local terminal = "ghostty"
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("noctalia")
+  hl.exec_cmd("elephant")
+  hl.exec_cmd("walker --gapplication-service")
+  hl.exec_cmd("waybar")
 end)
 
 hl.config({
@@ -146,13 +148,11 @@ local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -z --clipboard-only"))
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + Return", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("noctalia msg session lock"))
-hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("noctalia msg session lock-and-suspend"))
-hl.bind(mainMod .. " + CONTROL + Escape", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("walker --width 320 --height 240"))
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("hyprlock"))
 
 -- Move focus
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -173,7 +173,6 @@ hl.bind(mainMod .. " + SHIFT + h", hl.dsp.window.move({ direction = "left" }))
 hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + SHIFT + k", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + j", hl.dsp.window.move({ direction = "down" }))
-
 
 -- Move active window to a workspace
 for i = 1, 10 do
@@ -217,5 +216,15 @@ hl.window_rule({
 hl.window_rule({
   match = { class = "steam_app_1151340", fullscreen = true },
   confine_pointer = true
+})
+
+hl.window_rule({
+  match = { class = "org.pulseaudio.pavucontrol" },
+  float = true,
+})
+
+hl.window_rule({
+  match = { class = "nm-connection-editor" },
+  float = true,
 })
 

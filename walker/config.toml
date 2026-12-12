@@ -1,0 +1,11 @@
+theme = "minimal"
+hide_quick_activation = true
+hide_action_hints = true
+hide_action_hints_dmenu = true
+hide_return_action = true
+
+[providers]
+default = ["desktopapplications", "websearch"]
+
+[keybinds]
+quick_activate = []

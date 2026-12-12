@@ -65,9 +65,12 @@ in
   };
 
   # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
+  services.xserver = {
+    enable = true;
+    xkb = {
+      layout = "us";
+      variant = "";
+    };
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -118,7 +121,7 @@ in
   services.displayManager.sddm = {
     enable = true;
     wayland = {
-      enable = true;
+      enable = false;
     };
     package = pkgs.kdePackages.sddm;
     extraPackages = with pkgs; [

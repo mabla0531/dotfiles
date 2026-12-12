@@ -1,5 +1,16 @@
-{ config, pkgs, helium, walker, elephant, ... }: {
-  imports = [inputs.walker.homeManagerModules.default];
+{ config, pkgs, helium, walker, elephant, ... }: let
+  system = pkgs.stdenv.hostPlatform.system;
+  elephantPkg = elephant.packages.${system}.elephant-with-providers;
+  elephantWrapped = pkgs.symlinkJoin {
+    name = "elephant-wrapped";
+    paths = [ elephantPkg ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/elephant \
+        --set ELEPHANT_PROVIDER_DIR ${elephantPkg}/lib/elephant/providers
+    '';
+  };
+in {
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -8,6 +19,7 @@
   home.sessionPath = [ "$HOME/.local/bin" "$HOME/.cargo/bin" ];
 
   home.pointerCursor = {
+    enable = true;
     package = pkgs.adwaita-icon-theme;
     name = "Adwaita";
     size = 24;
@@ -31,6 +43,8 @@
     bat
     yazi
     helium.packages.${pkgs.stdenv.hostPlatform.system}.default
+    walker.packages.${pkgs.stdenv.hostPlatform.system}.default
+    elephantWrapped
     opencode
     equibop
     btop
@@ -41,6 +55,9 @@
   xdg.configFile."hypr".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/hypr";
   xdg.configFile."ghostty".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/ghostty";
   xdg.configFile."waybar".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/waybar";
+  xdg.configFile."mako".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/mako";
+  xdg.configFile."walker".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/walker";
+  xdg.configFile."elephant".source = config.lib.file.mkOutOfStoreSymlink "/home/matthew/.config/nixos/elephant";
 
   programs.git = {
     enable = true;
@@ -79,11 +96,6 @@
     git = true;
     icons = "always";
     extraOptions = [ "-lah" "--no-permissions" ];
-  };
-
-  programs.walker = {
-    enable = true;
-    runAsService = true;
   };
 
   programs.home-manager.enable = true;

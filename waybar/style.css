@@ -10,7 +10,7 @@
 @define-color blue      #7E9CD8; /* crystalBlue */
 
 * {
-  font-family: "Iosekva NFM";
+  font-family: "Iosevka NF";
   font-size: 16px;
   border: none;
   border-radius: 0;
@@ -22,10 +22,14 @@ window#waybar {
   color: @fg;
 }
 
-#custom-launcher, #custom-windows, #custom-media, #idle_inhibitor,
-#custom-notifications, #custom-clipboard, #network, #pavucontrol,
-#tray, #custom-power, #clock {
-  padding: 0 6px;
+#network, #pulseaudio, #clock {
+  padding: 2px 2px 0 2px;
+  color: @fg;
+}
+
+#tray {
+  padding: 2px 2px 0 2px;
+  margin: 0 8px 0 0;
   color: @fg;
 }
 
@@ -36,16 +40,12 @@ window#waybar {
 #idle_inhibitor.activated { color: @yellow; }
 #custom-notifications.dnd { color: @red; }
 #network.disconnected { color: @red; }
-#wireplumber.muted    { color: @muted; }
 
-#workspaces { margin: 0 4px; }
 #workspaces button {
-  padding: 0 9px;
-  margin: 4px 2px;
-  border-radius: 10px;
+  padding: 2px 2px 0 2px;
+  border-radius: 0;
   background: @surface;
   color: @fg;
-  font-weight: bold;
 }
 #workspaces button:hover  { background: @overlay; }
 #workspaces button.active { background: @yellow; color: @bg; }
@@ -55,6 +55,6 @@ window#waybar {
 tooltip {
   background: @bg;
   border: 1px solid @overlay;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 tooltip label { color: @fg; }

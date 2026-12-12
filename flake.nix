@@ -20,7 +20,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, helium, ... }: {
+  outputs = { self, nixpkgs, home-manager, helium, walker, elephant, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -29,7 +29,7 @@
         home-manager.nixosModules.home-manager {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit helium; };
+          home-manager.extraSpecialArgs = { inherit helium walker elephant; };
           home-manager.users.matthew = import ./home.nix;
         }
       ];

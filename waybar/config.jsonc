@@ -1,4 +1,3 @@
-
 {
   "layer": "top",
   "position": "top",
@@ -7,16 +6,11 @@
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock"],
   "modules-right": [
-    "custom/clipboard",
     "network",
-    "pavucontrol",
+    "pulseaudio",
     "tray",
-    "custom/notifications",
     "custom/power"
   ],
-
-  "custom/launcher": { "format": "", "tooltip": false, "on-click": "walker" },
-  "custom/windows":  { "format": "󱂬", "tooltip": false, "on-click": "walker -m windows" },
 
   "hyprland/workspaces": {
     "format": "{id}",
@@ -31,50 +25,18 @@
     "calendar": { "format": { "today": "<span color='#E6C384'><b>{}</b></span>" } }
   },
 
-  "custom/media": {
-    "exec": "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null || echo 'Nothing Playing'",
-    "interval": 2,
-    "format": "󰝚 {}",
-    "max-length": 40,
-    "on-click": "playerctl play-pause",
-    "on-scroll-up": "playerctl next",
-    "on-scroll-down": "playerctl previous"
-  },
-
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": { "activated": "", "deactivated": "" },
-    "tooltip-format-activated": "Idle inhibited",
-    "tooltip-format-deactivated": "Idle allowed"
-  },
-
-  "custom/notifications": {
-    "exec": "~/.config/waybar/scripts/notifications.sh",
-    "return-type": "json",
-    "signal": 8,
-    "on-click": "makoctl mode -t do-not-disturb; pkill -RTMIN+8 waybar",
-    "on-click-right": "makoctl restore",
-    "on-click-middle": "makoctl dismiss --all"
-  },
-
-  "custom/clipboard": {
-    "format": "",
-    "tooltip": false,
-    "on-click": "walker -m clipboard"
-  },
-
   "network": {
-    "format-wifi": "  {essid}",
-    "format-ethernet": "󰈀  {ifname}",
-    "format-disconnected": "󰤮  Offline",
+    "format-wifi": "󰖩 ",
+    "format-ethernet": "󰈀 ",
+    "format-disconnected": "󰖪  Offline",
     "tooltip-format": "{ifname}: {ipaddr}  {signalStrength}%",
     "on-click": "nm-connection-editor"
   },
 
-  "pavucontrol": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰝟 {volume}%",
-    "format-icons": ["", "", ""],
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": " ",
+    "format-icons": [" ", " ", " "],
     "on-click": "pavucontrol",
     "scroll-step": 5
   },
