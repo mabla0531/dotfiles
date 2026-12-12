@@ -71,3 +71,21 @@ categories = false
 compact = true
 fetch_exchange_rates = false
 layout = "simple"
+
+[theme]
+builtin = "Kanagawa"
+
+[wallpaper]
+directory = "/home/matthew/.config/nixos/wallpapers"
+
+    [wallpaper.default]
+    path = "/home/matthew/.config/nixos/wallpapers/alley-w-bike.jpg"
+
+    [wallpaper.last]
+    path = "/home/matthew/.config/nixos/wallpapers/alley-w-bike.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/matthew/.config/nixos/wallpapers/alley-w-bike.jpg"
+
+    [wallpaper.monitors.HDMI-A-2]
+    path = "/home/matthew/.config/nixos/wallpapers/alley-w-bike.jpg"
