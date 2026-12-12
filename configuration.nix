@@ -134,6 +134,12 @@ in
     };
   };
 
+  fileSystems."/home/matthew/games" = {
+    device = "/dev/disk/by-uuid/54a4ae75-61c6-497f-aa66-f47b6eb88d02";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
